@@ -36,7 +36,7 @@ function fetchPerDiem() {
 
   setFieldValue('Field401', fiscalYear);
 
-  fetch('https://api.gsa.gov/travel/perdiem/v2/rates/zip/' + zip + '/year/' + fiscalYear + '?api_key=5fa5a5e2-0bb2-4d3b-a25d-3be628da9b88')
+  fetch('https://api.gsa.gov/travel/perdiem/v2/rates/zip/' + zip + '/year/' + fiscalYear + '?api_key=' + (window.GSA_API_KEY || ''))
     .then(function(r) { return r.json(); })
     .then(function(data) {
       var rate = data.rates[0].rate[0];
